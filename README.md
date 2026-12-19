@@ -15,6 +15,36 @@ stable Rust version in `rust-toolchain.toml`. Use the consumer example in
 The job only needs `contents: read`. The action does not publish artifacts to
 GitHub. The caller can upload the returned evidence directory.
 
+```yaml
+name: Rust checks
+
+on: [push, pull_request]
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: vhco-pro/rust-ci-action@8080db47472ada7361426e27ff5b4822682f3b51 # v0.1.0
+        id: verify
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rust-ci-evidence
+          path: ${{ steps.verify.outputs.evidence-dir }}
+          if-no-files-found: error
+```
+
+[Release v0.1.0](https://github.com/vhco-pro/rust-ci-action/releases/tag/v0.1.0)
+passed its [hosted fixture workflow](https://github.com/vhco-pro/rust-ci-action/actions/runs/50425105129).
+
 | Input | Default | Description |
 | --- | --- | --- |
 | `working-directory` | `.` | Cargo workspace root relative to checkout |
