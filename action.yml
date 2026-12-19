@@ -1,0 +1,62 @@
+name: Rust CI
+description: Check Rust formatting, lint, dependency policy, tests, coverage, builds and repository security
+
+inputs:
+  working-directory:
+    description: Cargo workspace directory relative to the checkout root
+    default: .
+  toolchain-file:
+    description: Rust toolchain file relative to the checkout root
+    default: rust-toolchain.toml
+  min-line-coverage:
+    description: Minimum percentage of covered lines, an integer from 0 to 100
+    default: '80'
+  source-scan:
+    description: Run the report-only Semgrep CE source scan (requires Docker)
+    default: 'false'
+  deny-config:
+    description: Cargo-deny configuration relative to the workspace, defaults to deny.toml or the shared policy
+    default: ''
+
+outputs:
+  rust-version:
+    description: Resolved Rust version
+    value: ${{ steps.rust.outputs.rust-version }}
+  evidence-dir:
+    description: Coverage and SBOM directory relative to the checkout root
+    value: ${{ steps.verify.outputs.evidence-dir }}
+
+runs:
+  using: composite
+  steps:
+    - name: Validate CI configuration
+      shell: bash
+      env:
+        RUST_CI_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        RUST_CI_TOOLCHAIN_FILE: ${{ inputs.toolchain-file }}
+        RUST_CI_MIN_LINE_COVERAGE: ${{ inputs.min-line-coverage }}
+        RUST_CI_SOURCE_SCAN: ${{ inputs.source-scan }}
+        RUST_CI_DENY_CONFIG: ${{ inputs.deny-config }}
+      run: python3 "$GITHUB_ACTION_PATH/scripts/verify.py" --validate
+    - name: Install Rust
+      id: rust
+      uses: vhco-pro/setup-rust-action@769912ec49bd9d0d43b7046df2baef6a8b282572 # v0.1.0
+      with:
+        toolchain-file: ${{ inputs.toolchain-file }}
+    - name: Install pinned check tools
+      shell: bash
+      run: python3 "$GITHUB_ACTION_PATH/scripts/install-tools.py"
+    - name: Verify the workspace
+      id: verify
+      shell: bash
+      env:
+        RUST_CI_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        RUST_CI_TOOLCHAIN_FILE: ${{ inputs.toolchain-file }}
+        RUST_CI_MIN_LINE_COVERAGE: ${{ inputs.min-line-coverage }}
+        RUST_CI_SOURCE_SCAN: ${{ inputs.source-scan }}
+        RUST_CI_DENY_CONFIG: ${{ inputs.deny-config }}
+      run: python3 "$GITHUB_ACTION_PATH/scripts/verify.py"
+
+branding:
+  icon: check-circle
+  color: orange

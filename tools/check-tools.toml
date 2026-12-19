@@ -1,0 +1,92 @@
+# Linux x86_64 check tools. Exact vendor release asset SHA-256 digests.
+# Archive paths are relative to the upstream release tag. Only the named binary is extracted.
+
+[[tools]]
+name = "cargo-deny"
+# renovate: datasource=github-releases depName=EmbarkStudios/cargo-deny
+version = "0.20.2"
+repository = "EmbarkStudios/cargo-deny"
+tag = "{version}"
+asset = "cargo-deny-{version}-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f"
+
+[[tools]]
+name = "cargo-machete"
+# renovate: datasource=github-releases depName=bnjbvr/cargo-machete
+version = "0.9.2"
+repository = "bnjbvr/cargo-machete"
+tag = "v{version}"
+asset = "cargo-machete-v{version}-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "48200087f54c55aabcd4db4af1e25742b49846c02a1b1bfa134711945b35b2e9"
+
+[[tools]]
+name = "cargo-nextest"
+# renovate: datasource=github-releases depName=nextest-rs/nextest extractVersion=^cargo-nextest-(?<version>.*)$
+version = "0.9.143"
+repository = "nextest-rs/nextest"
+tag = "cargo-nextest-{version}"
+asset = "cargo-nextest-{version}-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "66786b9abe23920d022a182d1416b1bbc8130dd4872a9553d76985a1708dcd1e"
+
+[[tools]]
+name = "cargo-llvm-cov"
+# renovate: datasource=github-releases depName=taiki-e/cargo-llvm-cov
+version = "0.8.7"
+repository = "taiki-e/cargo-llvm-cov"
+tag = "v{version}"
+asset = "cargo-llvm-cov-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "967b5cc996c29d8baa52bbb4595ef1f53af35255af8e2036ddbc6468d7b523c7"
+
+[[tools]]
+name = "cargo-hack"
+# renovate: datasource=github-releases depName=taiki-e/cargo-hack
+version = "0.6.45"
+repository = "taiki-e/cargo-hack"
+tag = "v{version}"
+asset = "cargo-hack-x86_64-unknown-linux-musl.tar.gz"
+sha256 = "b242dffcfd43317ac484dd2dbc3b9fc5f8a7eb3ba252af31b531503f0bad33d1"
+
+[[tools]]
+name = "actionlint"
+# renovate: datasource=github-releases depName=rhysd/actionlint
+version = "1.7.12"
+repository = "rhysd/actionlint"
+tag = "v{version}"
+asset = "actionlint_{version}_linux_amd64.tar.gz"
+sha256 = "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+
+[[tools]]
+name = "shellcheck"
+# renovate: datasource=github-releases depName=koalaman/shellcheck
+version = "0.11.0"
+repository = "koalaman/shellcheck"
+tag = "v{version}"
+asset = "shellcheck-v{version}.linux.x86_64.tar.xz"
+sha256 = "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198"
+
+[[tools]]
+name = "zizmor"
+# renovate: datasource=github-releases depName=zizmorcore/zizmor
+version = "1.29.0"
+repository = "zizmorcore/zizmor"
+tag = "v{version}"
+asset = "zizmor-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "dd96df044a6e8538d5f423790f453bdd03d49e5b2bcc38214acc41a2f1297839"
+
+[[tools]]
+name = "gitleaks"
+# renovate: datasource=github-releases depName=gitleaks/gitleaks
+version = "8.30.0"
+repository = "gitleaks/gitleaks"
+tag = "v{version}"
+asset = "gitleaks_{version}_linux_x64.tar.gz"
+sha256 = "79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e"
+
+[[tools]]
+name = "syft"
+# renovate: datasource=github-releases depName=anchore/syft
+version = "1.50.0"
+repository = "anchore/syft"
+tag = "v{version}"
+asset = "syft_{version}_linux_amd64.tar.gz"
+sha256 = "bf7b29ff57f06da30918266a0e1c2885a8f99784798d1bdb1628886aa015d788"

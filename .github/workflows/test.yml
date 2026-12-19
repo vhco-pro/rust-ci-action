@@ -1,0 +1,56 @@
+name: Test
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Run complete checks against the clean fixture
+        id: fixture
+        uses: ./
+        with:
+          working-directory: tests/fixture
+          toolchain-file: tests/fixture/rust-toolchain.toml
+          source-scan: 'true'
+      - name: Verify evidence
+        env:
+          EVIDENCE: ${{ steps.fixture.outputs.evidence-dir }}
+        run: bash tests/check-evidence.sh
+      - name: Retain clean verification results
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rust-ci-fixture-evidence
+          path: ${{ steps.fixture.outputs.evidence-dir }}
+          if-no-files-found: error
+          retention-days: 7
+      - name: Make formatting fail in the fixture
+        run: printf '\nfn malformed( ){ }\n' >> tests/fixture/src/main.rs
+      - name: Reject invalid fixture formatting
+        id: bad-format
+        continue-on-error: true
+        uses: ./
+        with:
+          working-directory: tests/fixture
+          toolchain-file: tests/fixture/rust-toolchain.toml
+      - name: Assert the negative check fails
+        env:
+          OUTCOME: ${{ steps.bad-format.outcome }}
+        run: test "$OUTCOME" = failure

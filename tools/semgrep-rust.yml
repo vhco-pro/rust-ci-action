@@ -1,0 +1,10 @@
+rules:
+  - id: rust-shell-process-review
+    languages: [rust]
+    severity: WARNING
+    message: Review shell invocation, especially if command arguments can originate from external input.
+    pattern-either:
+      - pattern: std::process::Command::new("sh")
+      - pattern: std::process::Command::new("bash")
+      - pattern: Command::new("sh")
+      - pattern: Command::new("bash")
