@@ -19,3 +19,8 @@ and installs exact checksum-pinned utilities itself.
 - The hosted test invokes the real composite action against `tests/fixture`,
   verifies CI evidence and requires a deliberately malformed fixture to fail.
 - Keep the caller checkout read-only except build, report and tool cache paths.
+
+## Repository maintenance
+
+Use the [maintenance settings](.vh-adlc/maintenance.yaml) for this repository.
+The owner has opted in to vh-adlc enabling the applicable GitHub security settings.
