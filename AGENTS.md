@@ -1,7 +1,7 @@
 # Repository instructions
 
 Read the personal conventions at
-https://github.com/vhco-pro/docs/blob/bde4301e1da4e73f3fb564a1323dcaa6310819f0/AGENTS.md
+https://github.com/vhco-pro/docs/blob/719ea4802750760f4d63fd99d6af057382a2eaa7/AGENTS.md
 and follow the relevant task routes there. Before changing the action, read
 coding, testing, GitHub Actions, delivery and repository-security. Release
 changes follow shared delivery. Preserve the release and checksum pins.
